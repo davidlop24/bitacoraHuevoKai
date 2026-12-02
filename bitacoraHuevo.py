@@ -56,7 +56,7 @@ def InicializarRegistros():
         st.session_state.registros = REGISTROS_INICIALES.copy()
 
 def MostrarEncabezado():
-    st.title("Bitácora del Huevo Viajero")
+    st.title("Bitacora del Huevo Kai")
     st.subheader("Una aventura entre tres cuidadores")
     st.write(
         "Durante mas de un mes compartimos la responsabilidad "
@@ -85,9 +85,9 @@ def AgregarAventura():
     st.subheader("Agregar una nueva aventura")
     with st.form("formularioAventura"):
         fechaAventura = st.date_input("Fecha de la aventura")
-        lugarAventura = st.text_input("¿Dónde estuvo el huevo?")
-        tituloAventura = st.text_input("Título de la aventura")
-        descripcionAventura = st.text_area("Describe lo que sucedió")
+        lugarAventura = st.text_input("¿Donde estuvo el huevo?")
+        tituloAventura = st.text_input("Titulo de la aventura")
+        descripcionAventura = st.text_area("Describe lo que sucedio")
         enviadoAventura = st.form_submit_button("Guardar aventura")
         if enviadoAventura:
             if lugarAventura.strip() and tituloAventura.strip() and descripcionAventura.strip():
