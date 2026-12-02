@@ -132,10 +132,10 @@ def EjecutarAplicacion():
     MostrarEncabezado()
     MostrarCuidadores()
     MostrarEstadisticas()
+    MostrarBitacora()
     st.divider()
     AgregarAventura()
     st.divider()
-    MostrarBitacora()
     MostrarCierre()
 
 EjecutarAplicacion()
