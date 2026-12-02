@@ -6,43 +6,53 @@ CUIDADORES_DEL_HUEVO = ["David Lopez", "Fabricio Mentasti", "Rodrigo Amaya"]
 REGISTROS_INICIALES = [
     {"fecha": "30/10/2026", "lugar": "Junto a una estatua",
      "titulo": "Nuestro primer paseo",
-     "descripcion": "Comenzamos nuestra aventura llevando a Kai junto a una estatua. Fue el inicio de nuestra responsabilidad como cuidadores."},
+     "descripcion": "Comenzamos nuestra aventura llevando a Kai junto a una estatua. Fue el inicio de nuestra responsabilidad como cuidadores.",
+     "imagen": "imagenes/estatua.jpeg"},
 
     {"fecha": "02/11/2026", "lugar": "Sobre unas plantas",
      "titulo": "Un descanso en la naturaleza",
-     "descripcion": "Llevamos a Kai al campo y lo colocamos cuidadosamente encima de unas plantas."},
+     "descripcion": "Llevamos a Kai al campo y lo colocamos cuidadosamente encima de unas plantas.",
+     "imagen": "imagenes/plantas.jpeg"},
 
     {"fecha": "05/11/2026", "lugar": "Encima de un cono",
      "titulo": "Nuevas alturas",
-     "descripcion": "Nuestro pequeño compañero Kai termino encima de un cono. Tuvimos que asegurarnos de que no se cayera."},
+     "descripcion": "Nuestro pequeño compañero Kai termino encima de un cono. Tuvimos que asegurarnos de que no se cayera.",
+     "imagen": "imagenes/cono.jpeg"},
 
     {"fecha": "08/11/2026", "lugar": "Frente a una palmera",
      "titulo": "Un encuentro tropical",
-     "descripcion": "Fotografiamos a Kai frente a una palmera. Parecia estar disfrutando de unas vacaciones."},
+     "descripcion": "Fotografiamos a Kai frente a una palmera. Parecia estar disfrutando de unas vacaciones.",
+     "imagen": "imagenes/palmera.jpeg"},
 
     {"fecha": "11/11/2026", "lugar": "En una fuente",
      "titulo": "Una visita refrescante",
-     "descripcion": "Visitamos una fuente y aprovechamos para tomar fotografias junto al agua."},
+     "descripcion": "Visitamos una fuente y aprovechamos para tomar fotografias junto al agua.",
+     "imagen": "imagenes/fuente.jpeg"},
 
     {"fecha": "14/11/2026", "lugar": "Monumento de la plazuela",
      "titulo": "Turismo por la ciudad",
-     "descripcion": "Llevamos a Kai hasta el monumento de la plazuela Sucre. Fue una parada interesante."},
+     "descripcion": "Llevamos a Kai hasta el monumento de la plazuela Sucre. Fue una parada interesante.",
+     "imagen": "imagenes/plazuela.jpeg"},
 
     {"fecha": "18/11/2026", "lugar": "Encima de una camioneta",
      "titulo": "Nos fuimos de viaje",
-     "descripcion": "Kai nos acompaño durante un viaje encima de la camioneta."},
+     "descripcion": "Kai nos acompaño durante un viaje encima de la camioneta.",
+     "imagen": "imagenes/automovil.jpeg"},
 
     {"fecha": "21/11/2026", "lugar": "Con su doble de riesgo",
      "titulo": "Conocimos a su reemplazo",
-     "descripcion": "Kai conoció a su doble de riesgo, otro Kai."},
+     "descripcion": "Kai conoció a su doble de riesgo, otro Kai.",
+     "imagen": "imagenes/doble_riesgo.jpeg"},
 
     {"fecha": "26/11/2026", "lugar": "En una silla",
      "titulo": "Estacionamiento prohibido",
-     "descripcion": "Encontramos una silla con un letrero que decia 'Prohibido estacionarse'. Kai decidio posar alli."},
+     "descripcion": "Encontramos una silla con un letrero que decia 'Prohibido estacionarse'. Kai decidio posar alli.",
+     "imagen": "imagenes/silla.jpeg"},
 
     {"fecha": "01/12/2026", "lugar": "Frente a un arbol de navidad",
      "titulo": "Una aventura navideña",
-     "descripcion": "Terminamos nuestra bitacora llevando a Kai frente a un arbol de navidad."}
+     "descripcion": "Terminamos nuestra bitacora llevando a Kai frente a un arbol de navidad.",
+     "imagen": "imagenes/navidad.jpeg"}
 ]
 
 def ConfigurarPagina():
@@ -83,19 +93,25 @@ def MostrarEstadisticas():
 
 def AgregarAventura():
     st.subheader("Agregar una nueva aventura")
-    with st.form("formularioAventura"):
+    with st.form("formulario_aventura"):
         fechaAventura = st.date_input("Fecha de la aventura")
-        lugarAventura = st.text_input("¿Donde estuvo el huevo?")
+        lugarAventura = st.text_input("¿Donde estuvo Kai?")
         tituloAventura = st.text_input("Titulo de la aventura")
         descripcionAventura = st.text_area("Describe lo que sucedio")
-        enviadoAventura = st.form_submit_button("Guardar aventura")
-        if enviadoAventura:
+        imagenAventura = st.file_uploader(
+            "Selecciona una fotografia",
+            type=["jpg", "jpeg", "png"]
+        )
+        enviado = st.form_submit_button("Guardar aventura")
+        if enviado:
             if lugarAventura.strip() and tituloAventura.strip() and descripcionAventura.strip():
+
                 nuevoRegistro = {
                     "fecha": fechaAventura.strftime("%d/%m/%Y"),
                     "lugar": lugarAventura,
                     "titulo": tituloAventura,
-                    "descripcion": descripcionAventura
+                    "descripcion": descripcionAventura,
+                    "imagen": imagenAventura
                 }
                 st.session_state.registros.append(nuevoRegistro)
                 st.success("Nueva aventura agregada correctamente.")
@@ -108,6 +124,12 @@ def MostrarRegistro(registro):
     ):
         st.write(f"Lugar: {registro['lugar']}")
         st.write(registro["descripcion"])
+        if registro.get("imagen"):
+            st.image(
+                registro["imagen"],
+                caption=registro["titulo"],
+                use_container_width=True
+            )
 
 def MostrarBitacora():
     st.subheader("Nuestro recorrido")
